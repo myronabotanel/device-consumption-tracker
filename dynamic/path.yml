@@ -1,0 +1,315 @@
+http:
+  routers:
+    nginx-frontend:
+      rule: "Host(`localhost`) && !PathPrefix(`/api`)"
+      entryPoints:
+        - web
+      service: nginx
+      priority: 1
+
+    auth-api:
+      rule: "Host(`localhost`) && PathPrefix(`/api/auth`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-auth-prefix
+      service: auth-api-service
+      priority: 10
+
+    admin-api:
+      rule: "Host(`localhost`) && PathPrefix(`/api/admin`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-admin-prefix
+      service: auth-api-service
+      priority: 10
+
+    device-api:
+      rule: "Host(`localhost`) && PathPrefix(`/api/devices`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-devices-prefix
+      service: devices-api-service
+      priority: 10
+
+    user-api:
+      rule: "Host(`localhost`) && PathPrefix(`/api/users`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-users-prefix
+      service: users-api-service
+      priority: 10
+
+    user-device-api:
+      rule: "Host(`localhost`) && PathPrefix(`/api/user-devices`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-user-devices-prefix
+      service: devices-api-service
+      priority: 10
+
+    # ========== MONITORING SERVICE ==========
+    monitoring-api:
+      rule: "Host(`localhost`) && PathPrefix(`/api/monitoring`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-monitoring-prefix
+      service: monitoring-api-service
+      priority: 10
+
+    websocket-api:
+      rule: "Host(`localhost`) && PathPrefix(`/api/websocket`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-websocket-prefix
+      service: websocket-api-service
+      priority: 10
+
+    # ========== SWAGGER DOCUMENTATION ROUTES ==========
+    # Auth Service Swagger
+    auth-swagger-ui:
+      rule: "Host(`localhost`) && PathPrefix(`/api/auth/swagger-ui`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-auth-swagger-prefix
+      service: auth-api-service
+      priority: 20
+
+    auth-api-docs:
+      rule: "Host(`localhost`) && PathPrefix(`/api/auth/v3/api-docs`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-auth-swagger-prefix
+      service: auth-api-service
+      priority: 20
+
+    auth-swagger-resources:
+      rule: "Host(`localhost`) && PathPrefix(`/api/auth/swagger-resources`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-auth-swagger-prefix
+      service: auth-api-service
+      priority: 20
+
+    auth-webjars:
+      rule: "Host(`localhost`) && PathPrefix(`/api/auth/webjars`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-auth-swagger-prefix
+      service: auth-api-service
+      priority: 20
+
+    # Device Service Swagger
+    device-swagger-ui:
+      rule: "Host(`localhost`) && PathPrefix(`/api/devices/swagger-ui`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-devices-swagger-prefix
+      service: devices-api-service
+      priority: 20
+
+    device-api-docs:
+      rule: "Host(`localhost`) && PathPrefix(`/api/devices/v3/api-docs`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-devices-swagger-prefix
+      service: devices-api-service
+      priority: 20
+
+    device-swagger-resources:
+      rule: "Host(`localhost`) && PathPrefix(`/api/devices/swagger-resources`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-devices-swagger-prefix
+      service: devices-api-service
+      priority: 20
+
+    device-webjars:
+      rule: "Host(`localhost`) && PathPrefix(`/api/devices/webjars`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-devices-swagger-prefix
+      service: devices-api-service
+      priority: 20
+
+    # User Service Swagger
+    user-swagger-ui:
+      rule: "Host(`localhost`) && PathPrefix(`/api/users/swagger-ui`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-users-swagger-prefix
+      service: users-api-service
+      priority: 20
+
+    user-api-docs:
+      rule: "Host(`localhost`) && PathPrefix(`/api/users/v3/api-docs`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-users-swagger-prefix
+      service: users-api-service
+      priority: 20
+
+    user-swagger-resources:
+      rule: "Host(`localhost`) && PathPrefix(`/api/users/swagger-resources`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-users-swagger-prefix
+      service: users-api-service
+      priority: 20
+
+    user-webjars:
+      rule: "Host(`localhost`) && PathPrefix(`/api/users/webjars`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-users-swagger-prefix
+      service: users-api-service
+      priority: 20
+
+    # Monitoring Service Swagger
+    monitoring-swagger-ui:
+      rule: "Host(`localhost`) && PathPrefix(`/api/monitoring/swagger-ui`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-monitoring-swagger-prefix
+      service: monitoring-api-service
+      priority: 20
+
+    monitoring-api-docs:
+      rule: "Host(`localhost`) && PathPrefix(`/api/monitoring/v3/api-docs`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-monitoring-swagger-prefix
+      service: monitoring-api-service
+      priority: 20
+
+    websocket-swagger-ui:
+      rule: "Host(`localhost`) && PathPrefix(`/api/websocket/swagger-ui`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-websocket-swagger-prefix
+      service: websocket-api-service
+      priority: 20
+
+    websocket-api-docs:
+      rule: "Host(`localhost`) && PathPrefix(`/api/websocket/v3/api-docs`)"
+      entryPoints:
+        - web
+      middlewares:
+        - strip-api-websocket-swagger-prefix
+      service: websocket-api-service
+      priority: 20
+
+  # ========== MIDDLEWARES ==========
+  middlewares:
+    strip-api-auth-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/auth"
+
+    strip-api-admin-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/admin"
+
+    strip-api-devices-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/devices"
+
+    strip-api-users-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/users"
+
+    strip-api-user-devices-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/user-devices"
+
+    strip-api-monitoring-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/monitoring"
+
+    strip-api-websocket-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/websocket"
+
+    strip-api-auth-swagger-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/auth"
+
+    strip-api-devices-swagger-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/devices"
+
+    strip-api-users-swagger-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/users"
+
+    strip-api-monitoring-swagger-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/monitoring"
+
+    strip-api-websocket-swagger-prefix:
+      stripPrefix:
+        prefixes:
+          - "/api/websocket"
+
+  # ========== SERVICES ==========
+  services:
+    nginx:
+      loadBalancer:
+        servers:
+          - url: "http://nginx:80"
+
+    devices-api-service:
+      loadBalancer:
+        servers:
+          - url: "http://device-service:8080"
+
+    users-api-service:
+      loadBalancer:
+        servers:
+          - url: "http://user-service:8080"
+
+    auth-api-service:
+      loadBalancer:
+        servers:
+          - url: "http://auth-service:8080"
+
+    monitoring-api-service:
+      loadBalancer:
+        servers:
+          - url: "http://monitoring-service:8080"
+
+    websocket-api-service:
+      loadBalancer:
+        servers:
+          - url: "http://websocket-service:8080"
